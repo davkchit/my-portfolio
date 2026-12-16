@@ -61,12 +61,12 @@ const arcTrack = document.querySelector('.hero-arc-track');
 if (arcTrack) {
   const cards = Array.from(arcTrack.querySelectorAll('.arc-card'));
   const previews = cards.map(card => {
-    const path = card.getAttribute('href');
-    if (!['/klyuch.html', '/kai.html'].includes(path)) return null;
+    const path = (card.getAttribute('href') || '').replace(/^\.?\//, '');
+    if (!['klyuch.html', 'kai.html'].includes(path)) return null;
     const video = document.createElement('video');
     video.muted = video.loop = video.playsInline = true;
     video.setAttribute('aria-hidden', 'true');
-    video.dataset.src = '/projects' + path.replace('.html', '-arc.mp4');
+    video.dataset.src = './projects/' + path.replace('.html', '-arc.mp4');
     video.onplaying = () => {
       if (video === activePreview) video.classList.add('playing');
     };
