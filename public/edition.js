@@ -195,20 +195,6 @@ document.querySelectorAll('#lab .screen video').forEach(reel=>watch.observe(reel
 
 const choices = [...document.querySelectorAll('.choices button')];
 const samples = choices.map(btn => document.getElementById(btn.getAttribute('aria-controls')));
-const demos = document.querySelectorAll('.samples video');
-let visible = false;
-function syncDemo() {
-  for (const demo of demos) {
-    if (visible && !demo.closest('[hidden]') && !reducedMotion.matches) {
-      if (demo.paused) demo.play().catch(() => { /* Keep the poster when autoplay is unavailable. */ });
-    } else if (!demo.paused) demo.pause();
-  }
-}
-new IntersectionObserver(([entry]) => {
-  visible = entry.isIntersecting;
-  syncDemo();
-},{rootMargin:'100px 0px 100px 0px'}).observe(document.querySelector('.samples'));
-reducedMotion.addEventListener('change', syncDemo);
 let activeChoice = 0;
 let hoverTimer = null;
 function choose(index) {
@@ -219,7 +205,6 @@ function choose(index) {
     button.tabIndex = index === i ? 0 : -1;
     samples[i].hidden = index !== i;
   });
-  syncDemo();
 }
 choices.forEach((button,i) => {
   button.onclick = () => { clearTimeout(hoverTimer); choose(i); };
