@@ -339,7 +339,7 @@ body{background-color:var(--bg);color:var(--ink)}
 @media(max-width:820px){
  .signature svg{width:112px}
  .showcase{grid-template-columns:1fr;gap:22px}
- .samples{grid-row:1;aspect-ratio:1.65}
+ .samples{grid-row:1;aspect-ratio:1.36}
  .choices button{padding:14px 0}
  .choices span{max-width:none;margin-top:6px}
  .hero-sub br{display:none}
