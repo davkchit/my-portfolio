@@ -6,7 +6,17 @@ body{background-color:var(--bg);color:var(--ink)}
 .site-header nav,.case nav,.end{display:flex;align-items:center;gap:clamp(16px,2.4vw,36px);font-size:15px}
 .site-header a,.end a,.case nav a{color:inherit}
 .signature{font-weight:600;letter-spacing:-.05em;font-size:21px}
-.end a:hover,.subtle:hover{text-decoration:underline;text-underline-offset:5px}
+.end a,.subtle,.story span{position:relative;display:inline-block}
+.end a::after,.subtle::after,.story span::after{
+  content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:currentColor;
+  transform:scaleX(0);transform-origin:right;transition:transform .4s var(--ease-kinetic);
+}
+.subtle::after,.story span::after{bottom:-1px}
+.end a:hover::after,.end a:focus-visible::after,
+.subtle:hover::after,.subtle:focus-visible::after,
+.feature:hover .story span::after,.feature:focus-visible .story span::after{
+  transform:scaleX(1);transform-origin:left;
+}
 .site-header nav{position:relative}
 .site-header nav::after{
   content:"";position:absolute;pointer-events:none;
@@ -71,7 +81,8 @@ body{background-color:var(--bg);color:var(--ink)}
 .feature:last-child{padding-bottom:0}
 .chapter h3{font-size:clamp(34px,4.2vw,72px);font-weight:500;line-height:1.06;letter-spacing:-.055em;margin:20px 0}
 .story p,.bio p{font-size:clamp(17px,1.48vw,24px);color:var(--dim);line-height:1.48;letter-spacing:-.02em;max-width:43ch}
-.story span,.subtle,.reach>a{display:inline-block;border-bottom:1px solid;margin-top:32px;padding-bottom:4px}
+.story span,.subtle,.reach>a{display:inline-block;border-bottom:1px solid var(--line);margin-top:32px;padding-bottom:4px}
+.end a{padding-bottom:3px}
 .screen{aspect-ratio:16/10;overflow:hidden;border-radius:16px;box-shadow:0 8px 26px #0000000d}
 .screen :is(img,video){display:block;width:100%;height:100%;object-fit:cover;object-position:top;transition:transform .8s cubic-bezier(.2,.7,.25,1)}
 .feature:hover .screen img{transform:scale(1.035)}
