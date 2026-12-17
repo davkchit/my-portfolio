@@ -2,7 +2,7 @@
 :root[data-theme=dark]{--bg:#0c0d0f;--ink:#f3f3f1;--dim:#b3b5ba;--line:#ffffff2b;--sheet:#17181b;--raised:#242529;--muted:#abaeb1;color-scheme:dark}
 body{background-color:var(--bg);color:var(--ink)}
 ::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
-.site-header{background:color-mix(in srgb,var(--bg) 84%,transparent);border-color:var(--line);padding-block:12px}
+.site-header{background:color-mix(in srgb,var(--bg) 92%,transparent);-webkit-backdrop-filter:blur(16px) saturate(125%);backdrop-filter:blur(16px) saturate(125%);border-color:var(--line);padding-block:12px}
 .site-header nav,.case nav,.end{display:flex;align-items:center;gap:clamp(16px,2.4vw,36px);font-size:15px}
 .site-header a,.end a,.case nav a{color:inherit}
 .signature{font-weight:600;letter-spacing:-.05em;font-size:21px}
@@ -62,7 +62,7 @@ body{background-color:var(--bg);color:var(--ink)}
 .arc-card{top:14%}
 .down{position:absolute;bottom:32px;left:var(--gutter);z-index:5;font-size:28px;transition:translate .4s}
 .down:hover{translate:0 5px}
-.chapter{padding-block:clamp(48px,5.6vw,92px);scroll-margin-top:54px}
+.chapter{padding-block:clamp(48px,5.6vw,92px);scroll-margin-top:80px}
 .chapter h2{color:inherit;font-size:clamp(44px,6.6vw,112px);letter-spacing:-.068em;line-height:1.06;font-weight:500}
 .chapter sup,small,.bar,.prompt{font:400 13px/1.5 "Geist Mono",monospace;letter-spacing:-.025em}
 .chapter sup{vertical-align:top;display:inline-block;margin-top:1em}
@@ -96,8 +96,8 @@ body{background-color:var(--bg);color:var(--ink)}
 .case p,.case .mono,.case a:hover{color:var(--dim)}
 .case .next{color:inherit}
 @media(prefers-reduced-motion:no-preference){
- [data-in]:not(.seen){opacity:0;filter:blur(8px);transform:translateY(25px)}
- [data-in]{transition:opacity .85s,filter .85s,transform 1s cubic-bezier(.16,.76,.25,1)}
+ [data-in]:not(.seen){opacity:0;filter:blur(5px);transform:translateY(18px)}
+ [data-in]{transition:opacity .6s ease-out,filter .6s ease-out,transform .7s cubic-bezier(.16,.76,.25,1)}
  .screen{position:relative}
  .screen:after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 28%,#fff4 48%,transparent 68%);transform:translateX(-110%);pointer-events:none}
  .seen .screen:after{animation:sweep 1.25s .12s both}
@@ -232,8 +232,8 @@ body{background-color:var(--bg);color:var(--ink)}
 .dialogue p:first-child{margin:0 0 3cqw auto;background:#f9f6f4;color:#241e20}
 [data-theme=dark] .session img[src$="opencode.svg"]{filter:invert(1)}
 .screen.widescreen,.samples:has(:is(#sample1,#sample3):not([hidden])),.case main video[src$="kai-promo-en-steady.mp4"]{aspect-ratio:16/9}
-.samples:has(:is(#sample1,#sample3):not([hidden])){border:0;background:transparent}
-#sample1 video,#sample3 video{position:absolute;inset:-1px;width:calc(100% + 2px);height:calc(100% + 2px);object-fit:cover;background:transparent}
+.samples:has(:is(#sample1,#sample3):not([hidden])){border:0;background:var(--sheet)}
+#sample1 video,#sample3 video{position:absolute;inset:-1px;width:calc(100% + 2px);height:calc(100% + 2px);object-fit:cover;background:var(--sheet)}
 @media(min-width:1100px){
  .samples:has(:is(#sample1,#sample3):not([hidden])){position:relative;bottom:clamp(36px,4vw,68px)}
 }
@@ -278,18 +278,18 @@ body{background-color:var(--bg);color:var(--ink)}
  .tape svg{width:148px;height:72px}.tape>div>div{width:760px}
 }
 @media(max-width:560px){
- .site-header nav{gap:10px}
+ .site-header nav{gap:9px}
  .site-header{padding-inline:13px}
- .site-header .palette{width:32px}
+ .site-header .palette{width:30px}
  .site-header .signature{max-width:none}
- .signature svg{width:94px}
- .site-header nav a[href="#about"]{display:none}
+ .signature svg{width:88px}
  .hero-sub{max-width:27ch}
  .choices strong{font-size:20px}
  .choices button:not([aria-selected=true]) span{display:none}
  .choices button[aria-selected=true] span{min-height:3em}
  .showcase{align-content:start}
 }
+@media(max-width:360px){.site-header nav a[href="#about"]{display:none}}
 @media(max-width:370px){.site-header nav{gap:7px}.signature svg{width:76px}.site-header nav a{font-size:11.5px}}
 @media(min-width:821px) and (max-height:800px){
  #services{padding-top:38px}

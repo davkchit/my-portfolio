@@ -123,7 +123,7 @@ if (arcTrack) {
       const y = (1 - Math.cos(rad)) * radius;
       const edgeFade = Math.max(0, 1 - Math.pow(Math.abs(deg) / (halfSpan * 0.92), 4));
       card.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) rotate(${deg.toFixed(2)}deg)`;
-      const depth = Math.min(1, Math.abs(x) / (w * .34));
+      const depth = Math.min(1, Math.max(0, (Math.abs(x) - w * .08) / (w * .26)));
       const distance = Math.abs(x) / w;
       if (animate && previews[i] && distance > .17 && distance < .47) {
         const score = -Math.abs(distance - .32) + (previews[i] === activePreview ? .055 : 0);
@@ -132,8 +132,9 @@ if (arcTrack) {
           bestScore = score;
         }
       }
-      card.style.opacity = (edgeFade * (.08 + .92 * depth)).toFixed(3);
-      card.style.filter = 'blur(' + ((1-depth)*1.6).toFixed(1) + 'px) brightness(' + (.66 + depth*.29) + ')';
+      const centerVis = Math.pow(depth, 1.35);
+      card.style.opacity = (edgeFade * (.04 + .96 * centerVis)).toFixed(3);
+      card.style.filter = 'blur(' + ((1-centerVis)*1.8).toFixed(1) + 'px) brightness(' + (.66 + centerVis*.29) + ')';
     });
 
     showPreview(best);
@@ -149,22 +150,47 @@ if (arcTrack) {
 }
 
 
+const revealTargets = [...document.querySelectorAll('[data-in]')];
 const reveal=new IntersectionObserver(entries=>{
   for(const entry of entries){
     if(!entry.isIntersecting)continue;
     entry.target.classList.add('seen');
     reveal.unobserve(entry.target);
   }
-},{rootMargin:'0px 0px -4% 0px'});
-document.querySelectorAll('[data-in]').forEach(el=>reveal.observe(el));
+},{rootMargin:'140px 0px 140px 0px',threshold:0.01});
+revealTargets.forEach(el=>reveal.observe(el));
+
+function revealVisibleOrHash() {
+  const hashTarget = location.hash && location.hash !== '#top' ? document.querySelector(location.hash) : null;
+  const cutoff = hashTarget ? hashTarget.getBoundingClientRect().bottom + innerHeight * 0.5 : innerHeight + 140;
+  for (const el of revealTargets) {
+    if (el.classList.contains('seen')) continue;
+    const rect = el.getBoundingClientRect();
+    if (rect.top <= cutoff || (hashTarget && hashTarget.contains(el))) {
+      el.classList.add('seen');
+      reveal.unobserve(el);
+    }
+  }
+}
+if (location.hash) {
+  revealVisibleOrHash();
+  requestAnimationFrame(revealVisibleOrHash);
+}
+addEventListener('hashchange', () => {
+  revealVisibleOrHash();
+  requestAnimationFrame(revealVisibleOrHash);
+});
+
 const watch=new IntersectionObserver(entries=>{
   for(const {target:reel,isIntersecting} of entries){
-    if(isIntersecting && !reducedMotion.matches) reel.play().catch(error=>{
-      if(error.name!=='AbortError') reel.controls=true;
-    });
-    else reel.pause();
+    if(isIntersecting && !reducedMotion.matches) {
+      if (reel.paused) reel.play().catch(error=>{
+        if(error.name!=='AbortError') reel.controls=true;
+      });
+    }
+    else if (!reel.paused) reel.pause();
   }
-});
+},{rootMargin:'100px 0px 100px 0px'});
 document.querySelectorAll('#lab .screen video').forEach(reel=>watch.observe(reel));
 
 const choices = [...document.querySelectorAll('.choices button')];
@@ -174,16 +200,20 @@ let visible = false;
 function syncDemo() {
   for (const demo of demos) {
     if (visible && !demo.closest('[hidden]') && !reducedMotion.matches) {
-      demo.play().catch(() => { /* Keep the poster when autoplay is unavailable. */ });
-    } else demo.pause();
+      if (demo.paused) demo.play().catch(() => { /* Keep the poster when autoplay is unavailable. */ });
+    } else if (!demo.paused) demo.pause();
   }
 }
 new IntersectionObserver(([entry]) => {
   visible = entry.isIntersecting;
   syncDemo();
-}).observe(document.querySelector('.samples'));
+},{rootMargin:'100px 0px 100px 0px'}).observe(document.querySelector('.samples'));
 reducedMotion.addEventListener('change', syncDemo);
+let activeChoice = 0;
+let hoverTimer = null;
 function choose(index) {
+  if (index === activeChoice) return;
+  activeChoice = index;
   choices.forEach((button,i) => {
     button.setAttribute('aria-selected', String(index === i));
     button.tabIndex = index === i ? 0 : -1;
@@ -192,15 +222,20 @@ function choose(index) {
   syncDemo();
 }
 choices.forEach((button,i) => {
-  button.onclick = () => choose(i);
+  button.onclick = () => { clearTimeout(hoverTimer); choose(i); };
   button.onpointerenter = event => {
-    if (event.pointerType === 'mouse' && !document.querySelector('.choices :focus-visible')) choose(i);
+    if (event.pointerType === 'mouse' && !document.querySelector('.choices :focus-visible')) {
+      clearTimeout(hoverTimer);
+      hoverTimer = setTimeout(() => choose(i), 55);
+    }
   };
+  button.onpointerleave = () => clearTimeout(hoverTimer);
   button.onkeydown = event => {
     const n = choices.length;
     const dest = {ArrowUp:(i+n-1)%n, ArrowDown:(i+1)%n, Home:0, End:n-1}[event.key];
     if (dest === undefined) return;
     event.preventDefault();
+    clearTimeout(hoverTimer);
     choose(dest);
     choices[dest].focus();
   };

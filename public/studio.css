@@ -1,5 +1,6 @@
 .curtain{display:none}
 .intro .curtain,.opening .curtain{position:fixed;inset:0;display:grid;place-items:center;z-index:1000;background:#141517;color:white;pointer-events:none}
+.intro .curtain{pointer-events:auto;cursor:pointer}
 .curtain:after{content:"";position:absolute;top:99.9%;width:100%;height:19vh;background:inherit;border-radius:0 0 50% 50% / 0 0 100% 100%}
 .curtain span{font:400 clamp(32px,3.75vw,62px)/1.3 Arial,sans-serif;display:flex;align-items:center;gap:.31em}
 .curtain span:before{content:"";width:.205em;height:.205em;background:currentColor;border-radius:50%}
