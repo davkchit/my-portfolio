@@ -295,8 +295,8 @@ body{background-color:var(--bg);color:var(--ink)}
 .wave{left:12%;top:30.66%;width:29.5%;transform-origin:80% 88%}
 .curtain-cat{width:100%;top:73.72%;left:0}
 .dialogue{width:47%;color:white;font-size:3.1cqw;line-height:1.32}
-.dialogue p{padding:2.4cqw 3cqw;background:#ffffff20;border-radius:3cqw;max-width:89%}
-.dialogue p:first-child{margin:0 0 3cqw auto;background:#f9f6f4;color:#241e20}
+.dialogue p{padding:2.4cqw 3cqw;background:#ffffff1c;border:1px solid #ffffff26;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-radius:3cqw;max-width:89%;box-shadow:0 1.6cqw 3.4cqw #0000004d}
+.dialogue p:first-child{margin:0 0 3cqw auto;background:#f9f6f4;color:#241e20;border-color:#ffffff80}
 [data-theme=dark] .session img[src$="opencode.svg"]{filter:invert(1)}
 .screen.widescreen,.case main video[src$="kai-promo-en-steady.mp4"]{aspect-ratio:16/9}
 .case main video[src$="kluch-live.mp4"]{display:block;width:100%;height:auto}
