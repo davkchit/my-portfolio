@@ -57,6 +57,22 @@ if (mainNav) {
   addEventListener('scroll', trackSection, {passive:true});
   new ResizeObserver(() => { trackSection(); moveLine(); }).observe(mainNav);
 }
+
+const burger = document.querySelector('.burger');
+const drawer = document.getElementById('mobile-menu');
+if (burger && drawer) {
+  const setMenu = open => {
+    document.documentElement.classList.toggle('menu-open', open);
+    burger.setAttribute('aria-expanded', String(open));
+    burger.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    drawer.setAttribute('aria-hidden', String(!open));
+  };
+  burger.addEventListener('click', () => setMenu(!document.documentElement.classList.contains('menu-open')));
+  drawer.querySelectorAll('a').forEach(link => link.addEventListener('click', () => setMenu(false)));
+  document.querySelector('.signature')?.addEventListener('click', () => setMenu(false));
+  addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
+  matchMedia('(min-width: 641px)').addEventListener('change', e => { if (e.matches) setMenu(false); });
+}
 const arcTrack = document.querySelector('.hero-arc-track');
 if (arcTrack) {
   const cards = Array.from(arcTrack.querySelectorAll('.arc-card'));
