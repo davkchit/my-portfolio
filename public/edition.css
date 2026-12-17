@@ -166,19 +166,25 @@ body{background-color:var(--bg);color:var(--ink)}
  .reach .seen .message{animation:contact-in .75s .32s backwards}
  @keyframes contact-in{from{opacity:0;translate:0 12px}}
  @supports (background-clip:text){
-  :root{--pearl-shadow:#566277;--pearl-flash:#a0b6ca;--pearl-edge:#90869f}
+  :root{--pearl-shadow:#474d5a;--pearl-flash:#8b95a6;--pearl-edge:#6e6878}
   :root[data-theme=dark]{--pearl-shadow:#8193ae;--pearl-flash:#fff;--pearl-edge:#d6c9e6}
+  .chapter h2[data-in]:not(.seen){filter:none;transform:translateY(12px)}
   .opening .hero h1 span:last-child,.chapter h2.seen,.chapter .seen h2{
     background-image:linear-gradient(112deg,var(--ink) 31%,var(--pearl-shadow) 41%,var(--pearl-flash) 46%,var(--pearl-edge) 50%,transparent 63%);
     background-size:360% 100%;background-clip:text;background-repeat:no-repeat;
-    animation:pearl-in 1.34s .06s cubic-bezier(.28,.62,.34,1) backwards;
+    animation:pearl-in .85s .04s cubic-bezier(.24,.7,.3,1) backwards;
   }
-  .opening .hero h1 span:last-child{animation-duration:1.55s;animation-delay:.47s}
+  .opening .hero h1 span:last-child{animation-name:pearl-hero;animation-duration:1.45s;animation-delay:.45s}
   .chapter h2.seen,.chapter .seen h2{width:fit-content}
-  @keyframes pearl-in{
-    0%{background-position:100% 50%;-webkit-text-fill-color:transparent;filter:blur(4px);translate:0 .09em}
-    58%{filter:blur(0);translate:0 0}
+  @keyframes pearl-hero{
+    0%{background-position:100% 50%;-webkit-text-fill-color:transparent;filter:blur(3px);translate:0 .08em}
+    55%{filter:blur(0);translate:0 0}
     100%{background-position:0 50%;-webkit-text-fill-color:transparent;filter:blur(0);translate:0 0}
+  }
+  @keyframes pearl-in{
+    0%{background-position:100% 50%;-webkit-text-fill-color:transparent;translate:0 .05em}
+    55%{translate:0 0}
+    100%{background-position:0 50%;-webkit-text-fill-color:transparent;translate:0 0}
   }
  }
 }

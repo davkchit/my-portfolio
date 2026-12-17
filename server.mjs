@@ -6,7 +6,8 @@ import { fileURLToPath } from 'node:url';
 import { execFile } from 'node:child_process';
 
 const root = fileURLToPath(new URL('./public/', import.meta.url));
-const address = 'http://127.0.0.1:4173/';
+const port = Number(process.env.PORT) || 4173;
+const address = `http://127.0.0.1:${port}/`;
 const types = {
   '.html': 'text/html; charset=utf-8',
   '.css': 'text/css; charset=utf-8',
@@ -93,11 +94,11 @@ server.on('error', async (error) => {
   } catch {
     // The port can be occupied by a service that does not speak HTTP.
   }
-  console.error(`Port 4173 is already in use.`);
+  console.error(`Port ${port} is already in use.`);
   process.exitCode = 1;
 });
 
-server.listen(4173, '127.0.0.1', () => {
+server.listen(port, '127.0.0.1', () => {
   console.log(`Ridge is running at ${address}`);
   openPage();
 });
